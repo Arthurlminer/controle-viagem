@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#071b2d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest?v=6"><link rel="apple-touch-icon" href="icon-192.png?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=7"><link rel="apple-touch-icon" href="icon-192.png?v=7">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Controle de Viagem</title>
 <style>
@@ -45,6 +45,54 @@ body{background:radial-gradient(ellipse at 50% -15%,#16456b 0%,#071d31 42%,#0313
 @media(max-width:480px){main{padding:10px 11px}.app-header{padding:13px 13px 11px}.hero-brand h1{font-size:19px}.top-metrics{gap:7px}.total-tile,.perperson-tile{box-shadow:0 0 14px #35aef51a;padding:13px 10px}.top-metrics .metric{font-size:21px}.perperson-tile .metric{font-size:17px}.people-dashboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.people-dashboard .personcard{padding:9px 7px;min-height:101px}.people-dashboard .personcard strong{font-size:14px}.people-dashboard .personcard b{font-size:11px}.dash-split{grid-template-columns:1fr}.category-layout{grid-template-columns:130px 1fr}.donut{width:125px}}
 
 @media print{body{background:white;color:#172b3d}header,.tabs,.no-print,footer{display:none!important}main{padding:0;max-width:none}.panel{display:none!important}.panel.printing{display:block!important}.card{box-shadow:none;background:white;color:#172b3d;border:1px solid #dce5ed}.report{display:block!important;margin:0;padding:0}.report .reporthero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.report table{page-break-inside:auto}.report tr{page-break-inside:avoid}.report th,.report .reporttotal{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* v7: lista de participantes resiliente e painel mobile refinado */
+#participantList{display:flex!important;flex-direction:column;gap:9px;min-height:44px;margin:12px 0 4px}
+#participantList:empty::before{content:'Carregando participantes…';display:block;color:var(--muted);font-size:13px;padding:10px 0}
+#participantList .participant-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:9px;background:linear-gradient(120deg,#12344c,#0c263b);border:1px solid #315a74;border-radius:13px}
+#participantList .participant-row input{min-width:0;font-weight:650}
+#participantList .participant-row button{white-space:nowrap;padding:10px 11px}
+.card{backdrop-filter:blur(10px);border-color:#37617d;box-shadow:0 10px 26px #0002,0 0 0 1px #43b9f51a}
+.total-tile,.perperson-tile{transition:transform .18s ease,box-shadow .18s ease}
+.total-tile{box-shadow:0 0 0 1px #23e6ae55,0 8px 24px #02bd8b20}
+.people-dashboard .personcard{position:relative;overflow:hidden}
+.people-dashboard .personcard:after{content:'';position:absolute;inset:auto -25px -35px auto;width:95px;height:95px;border-radius:50%;background:#ffffff0b;pointer-events:none}
+.app-header{background-image:linear-gradient(105deg,#08223ae8,#08223a78),url("japan-banner.jpg")}
+@media(max-width:480px){
+ #participantList .participant-row{grid-template-columns:minmax(0,1fr) auto auto;gap:5px;padding:7px}
+ #participantList .participant-row button{font-size:12px;padding:9px 8px}
+ .card{border-radius:17px}
+}
+
+
+/* V8 — refinamento visual geral e estados de carregamento */
+:root{--bg:#061727;--panel:#0c263b;--panel2:#12344c;--line:#2a4d66;--ink:#f4f8fc;--muted:#a9bfd0;--green:#14d49a;--blue:#48b8ff;--pink:#f17bbd;--gold:#f7c35e;--purple:#b18aff}
+body{background:radial-gradient(ellipse at 50% -10%,#17476a 0%,#071c2e 43%,#03111e 100%);letter-spacing:.05px}
+.app-header{background:linear-gradient(105deg,#061c31ed,#092b45a6),url("japan-banner.jpg") center 43%/cover;border-bottom:1px solid #426985}
+.hero-brand h1{letter-spacing:-.4px;text-shadow:0 2px 12px #0008}
+.trip-banner{backdrop-filter:blur(12px);background:linear-gradient(115deg,#061c30d9,#123a56c9);border-color:#6b91aa66;box-shadow:0 10px 26px #0003}
+.total-tile,.perperson-tile,.card{border-radius:20px;box-shadow:0 12px 28px #0003,0 0 0 1px #65caff0c}
+.total-tile{background:linear-gradient(125deg,#087b5b,#07513f);border:1px solid #25e3ad;box-shadow:0 0 22px #10c99525}
+.perperson-tile{background:linear-gradient(140deg,#123b58,#0c2940);border-color:#3985b0}
+.personcard{box-shadow:inset 0 1px #ffffff12,0 8px 20px #0002}
+.people-dashboard .personcard:nth-child(3n+1){background:linear-gradient(140deg,#103d59,#0b2b43);border-color:#328ac0}
+.people-dashboard .personcard:nth-child(3n+2){background:linear-gradient(140deg,#382746,#251d36);border-color:#8b65a8}
+.people-dashboard .personcard:nth-child(3n){background:linear-gradient(140deg,#40351f,#292518);border-color:#9a783b}
+.bottom-nav{background:#071a2bed;border:1px solid #34546c;box-shadow:0 12px 30px #0007;backdrop-filter:blur(16px);border-radius:18px}
+.bottom-nav button{border-radius:13px;transition:background .18s ease,transform .18s ease}
+.bottom-nav button.active{background:linear-gradient(130deg,#13ca91,#0a9c78);box-shadow:0 4px 14px #08c58b30}
+button{transition:filter .15s ease,transform .15s ease}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.48;cursor:wait}
+input:focus,select:focus,textarea:focus{outline:2px solid #35aef577;border-color:#56bfff}
+#participantList{display:flex!important;flex-direction:column;gap:9px;min-height:44px;margin:12px 0 4px}
+#participantList .participant-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:9px;background:linear-gradient(120deg,#12364f,#0b2539);border:1px solid #315a74;border-radius:14px}
+#participantList .participant-row input{min-width:0;font-weight:650}
+#participantList .participant-row button{white-space:nowrap;padding:10px 11px}
+#headerPeople{min-height:1em}
+.report{box-shadow:0 8px 22px #0002}
+@media(max-width:480px){.top-metrics{gap:8px}.total-tile,.perperson-tile{padding:13px 11px}.top-metrics .metric{font-size:22px}.people-dashboard{gap:8px}.people-dashboard .personcard{min-height:102px}.trip-banner{padding:10px 12px}#participantList .participant-row{grid-template-columns:minmax(0,1fr) auto auto;gap:5px;padding:7px}#participantList .participant-row button{font-size:12px;padding:9px 8px}.bottom-nav{bottom:calc(7px + env(safe-area-inset-bottom))}}
+
 </style>
 </head>
 <body>
@@ -84,25 +132,59 @@ const DEFAULT_PEOPLE=['Arthur','Marcia','Rossano'];
 const CATEGORIES=['Transporte','Hospedagem','Alimentação','Compras','Turismo','Outros'];
 const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'';
-let expenses=[], people=DEFAULT_PEOPLE.slice(), db;
+let expenses=[], people=DEFAULT_PEOPLE.slice(), db, dbReady=false;
+function setAppReady(loadedPeople,loadedExpenses){
+ people=normalizePeople(loadedPeople);
+ if(!people.length) people=DEFAULT_PEOPLE.slice();
+ expenses=(Array.isArray(loadedExpenses)?loadedExpenses:[]).map(migrateExpense);
+ dbReady=true;
+ render();
+ document.querySelectorAll('#addPerson,#addExpense').forEach(el=>el.disabled=false);
+}
 const dbReq=indexedDB.open('controle-viagem-db',1);
-dbReq.onsuccess=()=>{db=dbReq.result;let tx=db.transaction('data','readonly'),store=tx.objectStore('data');let er=store.get('expenses'),pr=store.get('participants');let loaded=0;const ready=()=>{loaded++;if(loaded===2){expenses=(er.result||[]).map(migrateExpense);people=Array.isArray(pr.result)&&pr.result.length?pr.result:DEFAULT_PEOPLE.slice();render();}};er.onsuccess=ready;pr.onsuccess=ready;};
-dbReq.onerror=()=>alert('Não foi possível abrir o armazenamento local. Faça uma cópia de segurança se tiver uma disponível.');
+dbReq.onupgradeneeded=()=>{const d=dbReq.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');};
+dbReq.onsuccess=()=>{db=dbReq.result;db.onversionchange=()=>db.close();try{const tx=db.transaction('data','readonly'),store=tx.objectStore('data'),er=store.get('expenses'),pr=store.get('participants');let loaded=0;const ready=()=>{if(++loaded===2)setAppReady(pr.result,er.result);};er.onsuccess=ready;pr.onsuccess=ready;tx.onerror=()=>{if(!dbReady)setAppReady(DEFAULT_PEOPLE,[]);};}catch(err){console.error(err);setAppReady(DEFAULT_PEOPLE,[]);}};
+dbReq.onerror=()=>{console.error(dbReq.error);setAppReady(DEFAULT_PEOPLE,[]);alert('Não foi possível abrir o armazenamento local. Seus dados não foram apagados. Recarregue o aplicativo e tente novamente.');};
+document.querySelectorAll('#addPerson,#addExpense').forEach(el=>el.disabled=true);
 function migrateName(n){return ({'Eu':'Arthur','Minha mãe':'Marcia','Minha mae':'Marcia'}[n]||n||'');}
 function migrateExpense(e){return {...e,payer:migrateName(e.payer),people:(Array.isArray(e.people)?e.people:[]).map(migrateName)};}
-function persist(){if(!db)return;let tx=db.transaction('data','readwrite');tx.objectStore('data').put(expenses,'expenses');tx.objectStore('data').put(people,'participants');}
-function persistPeople(){if(!db)return;db.transaction('data','readwrite').objectStore('data').put(people,'participants');}
+function persist(){if(!db||!dbReady)return;try{let tx=db.transaction('data','readwrite');tx.objectStore('data').put(expenses,'expenses');tx.objectStore('data').put(people,'participants');tx.onerror=()=>console.error('Falha ao salvar dados:',tx.error);}catch(e){console.error('Falha ao salvar dados:',e);alert('Não foi possível salvar. Seus dados atuais foram mantidos na tela.');}}
+function persistPeople(){if(!db||!dbReady)return;try{const tx=db.transaction('data','readwrite');tx.objectStore('data').put(people,'participants');tx.onerror=()=>console.error('Falha ao salvar participantes:',tx.error);}catch(e){console.error(e);alert('Não foi possível salvar a lista de participantes.');}}
 function total(){return expenses.reduce((s,e)=>s+(Number(e.brl)||0),0)}
 function share(p){return expenses.reduce((s,e)=>s+(e.people.includes(p)?(Number(e.brl)||0)/Math.max(e.people.length,1):0),0)}
 function paid(p){return expenses.filter(e=>e.payer===p).reduce((s,e)=>s+(Number(e.brl)||0),0)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalizePeople(list){
+ const out=[], seen=new Set();
+ (Array.isArray(list)?list:[]).forEach(raw=>{
+   const name=String(raw??'').trim();
+   if(!name)return;
+   const key=name.toLocaleLowerCase('pt-BR');
+   if(!seen.has(key)){seen.add(key);out.push(name);}
+ });
+ return out;
+}
 function renderPeopleControls(){
- document.getElementById('headerPeople').textContent=people.length?people.join(' · '):'Nenhum participante cadastrado';
- const payer=document.getElementById('payer'),old=payer.value;payer.innerHTML=people.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(people.includes(old))payer.value=old;
- document.getElementById('whoList').innerHTML=people.map((p,i)=>`<label><input type="checkbox" name="who" value="${esc(p)}" ${i===0?'checked':''}> ${esc(p)}</label>`).join('');
- document.getElementById('participantList').innerHTML=people.map((p,i)=>`<div class="personrow"><input aria-label="Nome do participante" data-person-index="${i}" value="${esc(p)}"><button class="secondary" type="button" data-save-person="${i}">Salvar</button><button class="danger" type="button" data-remove-person="${i}">Remover</button></div>`).join('')||'<p class="muted">Nenhum participante cadastrado.</p>';
- document.querySelectorAll('[data-save-person]').forEach(b=>b.onclick=()=>renamePerson(+b.dataset.savePerson));
- document.querySelectorAll('[data-remove-person]').forEach(b=>b.onclick=()=>removePerson(+b.dataset.removePerson));
+ people=normalizePeople(people);
+ const header=document.getElementById('headerPeople');
+ if(header) header.textContent=dbReady?(people.length?people.join(' · '):'Nenhum participante cadastrado'):'Carregando participantes…';
+ const payer=document.getElementById('payer');
+ if(payer){const old=payer.value;payer.innerHTML=people.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(people.includes(old))payer.value=old;}
+ const whoList=document.getElementById('whoList');
+ if(whoList) whoList.innerHTML=people.map((p,i)=>`<label><input type="checkbox" name="who" value="${esc(p)}" ${i===0?'checked':''}> ${esc(p)}</label>`).join('');
+ const list=document.getElementById('participantList');
+ if(list){
+   list.replaceChildren();
+   if(!people.length){list.innerHTML='<p class="muted">Nenhum participante cadastrado.</p>';}
+   people.forEach((p,i)=>{
+     const row=document.createElement('div');row.className='personrow participant-row';
+     const input=document.createElement('input');input.type='text';input.setAttribute('aria-label','Nome do participante');input.dataset.personIndex=String(i);input.value=p;
+     const save=document.createElement('button');save.type='button';save.className='secondary';save.textContent='Salvar';save.dataset.savePerson=String(i);
+     const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Remover';remove.dataset.removePerson=String(i);
+     save.addEventListener('click',()=>renamePerson(i));remove.addEventListener('click',()=>removePerson(i));
+     row.append(input,save,remove);list.append(row);
+   });
+ }
 }
 function render(){
  renderPeopleControls();
@@ -122,7 +204,7 @@ function render(){
  document.getElementById('settlements').innerHTML=moves.map(x=>`<div class="personrow">${x}</div>`).join('')||'<p class="muted">Nenhum acerto pendente.</p>';
  renderReports();
 }
-function renamePerson(i){let input=document.querySelector(`[data-person-index="${i}"]`),old=people[i],name=input.value.trim();if(!name){alert('Informe um nome.');return}if(people.some((p,j)=>j!==i&&p.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Já existe um participante com esse nome.');return}people[i]=name;expenses=expenses.map(e=>({...e,payer:e.payer===old?name:e.payer,people:e.people.map(p=>p===old?name:p)}));persist();render();}
+function renamePerson(i){let input=document.querySelector(`[data-person-index="${i}"]`),old=people[i],name=input?.value.trim();if(!name){alert('Informe um nome.');return}if(people.some((p,j)=>j!==i&&p.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR')===name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR'))){alert('Já existe um participante com esse nome.');return}people[i]=name;expenses=expenses.map(e=>({...e,payer:e.payer===old?name:e.payer,people:(e.people||[]).map(p=>p===old?name:p)}));persist();render();}
 function removePerson(i){let name=people[i];if(!confirm(`Remover ${name} da lista atual? Os lançamentos antigos continuarão preservados com esse nome.`))return;people.splice(i,1);persistPeople();render();}
 document.getElementById('saveTrip').onclick=()=>{let t={name:document.getElementById('tripNameInput').value.trim()||'Minha viagem',start:document.getElementById('tripStart').value,end:document.getElementById('tripEnd').value};localStorage.setItem('trip-settings',JSON.stringify(t));render();alert('Dados da viagem salvos.');};
 document.getElementById('addPerson').onclick=()=>{let input=document.getElementById('newPerson'),name=input.value.trim();if(!name)return alert('Digite o nome da pessoa.');if(people.some(p=>p.toLocaleLowerCase()===name.toLocaleLowerCase()))return alert('Esse participante já está cadastrado.');people.push(name);input.value='';persistPeople();render();};
@@ -152,6 +234,6 @@ function download(blob,name){let a=document.createElement('a');a.href=URL.create
 document.getElementById('restore').onclick=()=>document.getElementById('restoreFile').click();
 document.getElementById('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(Array.isArray(data)){expenses=data.map(migrateExpense);}else if(Array.isArray(data.expenses)){expenses=data.expenses.map(migrateExpense);if(Array.isArray(data.participants))people=data.participants;}else throw Error();persist();render();alert('Backup importado.');}catch{alert('Arquivo de backup inválido.')}};
 document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=6'));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=7'));
 </script>
 </body></html>

@@ -1,14 +1,24 @@
-CONTROLE DE VIAGEM — VERSÃO 6
+CONTROLE DE VIAGEM — VERSÃO 8
 
-Atualização: substitua os arquivos desta pasta na raiz do repositório GitHub Pages.
+Pacote atualizado para publicação manual no GitHub Pages.
 
-Alterações desta versão:
-- Removido o botão de engrenagem do banner superior.
-- Corrigido erro JavaScript causado pela referência a um elemento inexistente (count).
-- Ajustado o carregamento do IndexedDB para aguardar despesas e participantes antes de renderizar.
-- Aplicado brilho neon suave e discreto nos cartões principais.
-- Ajustado o cabeçalho para respeitar a área segura do iPhone.
-- Atualizado o cache do PWA para v6.
+Principais mudanças:
+- Carregamento do IndexedDB com estado explícito de inicialização.
+- Cadastro bloqueado até o banco terminar de carregar, evitando falso aviso de duplicidade.
+- Lista de participantes renderizada em elementos DOM individuais, com editar/remover.
+- Tratamento de erros de leitura e gravação sem apagar dados locais.
+- Painel visual refinado e relatórios mantidos.
+- Cache do service worker atualizado para v8.
 
-IMPORTANTE: o banco IndexedDB continua com o mesmo nome, object store e chaves.
-Faça backup JSON antes de substituir os arquivos.
+PRESERVAÇÃO DOS DADOS:
+O banco continua com o nome controle-viagem-db, versão 1, store data,
+chaves expenses e participants. Não apague os dados do Safari e não limpe
+o armazenamento do site.
+
+PUBLICAÇÃO:
+1. Exporte um backup JSON pelo aplicativo, se possível.
+2. Substitua os arquivos na raiz do repositório GitHub.
+3. Faça commit das alterações e aguarde o GitHub Pages publicar.
+4. Abra novamente o aplicativo no iPhone.
+
+Este ZIP não publica automaticamente no GitHub.
