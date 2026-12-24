@@ -1,30 +1,6 @@
-CONTROLE DE VIAGEM — NOVA VERSÃO
-================================
-
-ARQUIVOS
-- index.html: aplicativo completo
-- manifest.webmanifest: configuração PWA
-- sw.js: cache/offline (versão v3)
-- icon-192.png e icon-512.png: ícones derivados da imagem escolhida
-
-ATUALIZAÇÃO NO GITHUB
-1. Abra o repositório Arthurlminer/controle-viagem.
-2. Faça upload dos cinco arquivos na raiz, substituindo os existentes.
-3. Confirme o commit na branch main.
-4. Aguarde o GitHub Pages concluir a publicação.
-5. Feche o app instalado no iPhone e abra novamente. Se aparecer a versão antiga, abra o endereço do site no Safari, atualize a página e abra o app novamente.
-
-DADOS E MIGRAÇÃO
-- O banco local continua usando o mesmo nome IndexedDB e a mesma chave de despesas.
-- Na primeira abertura, os nomes antigos "Eu" e "Minha mãe" são migrados para "Arthur" e "Marcia"; "Rossano" é mantido.
-- Os participantes passam a ser editáveis em Configurações.
-- Remover alguém da lista não apaga despesas históricas.
-- Faça um backup JSON antes de atualizar, por segurança.
-
-RELATÓRIOS
-- Relatório financeiro completo.
-- Orçamento estimado por pessoa, calculado pela soma das parcelas individuais por categoria.
-- Imprimir/Salvar PDF usa a função de impressão do navegador.
-
-IMPORTANTE
-Os dados ficam no armazenamento local do aparelho. Não há sincronização automática entre dispositivos. Faça backups regulares.
+CONTROLE DE VIAGEM — VERSÃO VISUAL CORRIGIDA
+Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, japan-banner.jpg.
+A tela inicial foi redesenhada seguindo a referência visual aprovada: cabeçalho com Japão, cartões de total e por pessoa, cartões de participantes, gráfico circular, saldos, lançamentos recentes e navegação inferior.
+Os ícones foram gerados diretamente da imagem escolhida pelo usuário.
+O banco IndexedDB continua com o mesmo nome para preservar os lançamentos. Faça backup JSON antes de substituir os arquivos.
+Para atualizar o ícone na tela inicial do iPhone, depois de testar a página no Safari e confirmar os dados, pode ser necessário remover o atalho antigo e adicioná-lo novamente.
