@@ -1,32 +1,14 @@
-CONTROLE DE VIAGEM — VERSÃO CORRIGIDA V5
+CONTROLE DE VIAGEM — VERSÃO 6
 
-Conteúdo do pacote:
-- index.html
-- manifest.webmanifest
-- sw.js
-- icon-192.png
-- icon-512.png
-- japan-banner.jpg
+Atualização: substitua os arquivos desta pasta na raiz do repositório GitHub Pages.
 
-Correções incluídas:
-- Corrigido erro de JavaScript que interrompia a renderização do painel.
-- Corrigida a sincronização do carregamento de despesas e participantes.
-- Cartões de participantes e legenda do gráfico passam a ser atualizados no painel.
-- Ajuste do cabeçalho para a área segura/notch do iPhone.
-- Brilho neon suave nas bordas dos cartões, mantendo o tema navy.
-- Cache do PWA atualizado para v5 e referências do ícone com versão nova.
-- Mantidos o nome do banco IndexedDB, o object store e as chaves existentes para preservar as despesas locais.
+Alterações desta versão:
+- Removido o botão de engrenagem do banner superior.
+- Corrigido erro JavaScript causado pela referência a um elemento inexistente (count).
+- Ajustado o carregamento do IndexedDB para aguardar despesas e participantes antes de renderizar.
+- Aplicado brilho neon suave e discreto nos cartões principais.
+- Ajustado o cabeçalho para respeitar a área segura do iPhone.
+- Atualizado o cache do PWA para v6.
 
-COMO ATUALIZAR
-1. Antes de substituir os arquivos, abra o app atual e faça um backup JSON em Relatórios ou Configurações.
-2. No GitHub, abra o repositório controle-viagem.
-3. Substitua os arquivos pelos arquivos deste ZIP, mantendo os mesmos nomes e na raiz do repositório.
-4. Aguarde o GitHub Pages publicar a atualização.
-5. Abra o endereço do site no Safari e confira se as despesas continuam aparecendo.
-6. Depois, feche e abra novamente o atalho instalado na tela inicial.
-
-IMPORTANTE SOBRE OS DADOS
-As despesas ficam no armazenamento local do navegador/dispositivo, não dentro dos arquivos do GitHub. A versão v5 mantém o mesmo IndexedDB e não solicita apagar dados, limpar o Safari ou reinstalar o app. Não apague os dados do site nem desinstale o atalho para tentar atualizar a tela.
-
-ÍCONE DO IPHONE
-O pacote inclui os mesmos ícones icon-192.png e icon-512.png escolhidos para o app. O iOS pode manter em cache o ícone do atalho antigo; primeiro confirme que a versão web está correta. Se o ícone antigo persistir, podemos orientar uma atualização segura do atalho depois de confirmar o backup e os dados.
+IMPORTANTE: o banco IndexedDB continua com o mesmo nome, object store e chaves.
+Faça backup JSON antes de substituir os arquivos.
