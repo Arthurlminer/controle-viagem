@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b35"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Controle de Viagem</title>
+<style>
+:root{--green:#173b35;--mint:#dff1e9;--bg:#f4f6f4;--card:#fff;--ink:#182522;--muted:#687570;--line:#e3e9e5;--red:#a33b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:3}
+header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d6e6df;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 13px 90px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 13px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:20px;padding:9px 13px}
+.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #12251a08}
+h2{font-size:17px;margin:0 0 13px}.metric{font-size:26px;font-weight:750;color:var(--green)}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:11px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9e1dc;border-radius:10px;background:white;color:var(--ink);font:inherit;min-height:43px}
+button,.btn{border:0;border-radius:10px;padding:12px 14px;background:var(--green);color:white;font:600 14px system-ui;cursor:pointer}
+button.secondary,.btn.secondary{background:#edf2ef;color:var(--green)}button.danger{background:#fae9e7;color:var(--red)}
+.full{width:100%}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{font-size:11px;background:var(--mint);color:var(--green);padding:4px 8px;border-radius:20px}
+.person{padding:12px;background:#f7faf8;border-radius:11px;margin:8px 0}.expense{border-top:1px solid var(--line);padding:11px 0}.expense:first-child{border:0}
+.bar{height:8px;border-radius:9px;background:#e9efeb;overflow:hidden}.bar span{display:block;height:100%;background:#4d9c7b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+small{color:var(--muted)}.checklist{display:flex;flex-wrap:wrap;gap:10px}.checklist label{display:flex;align-items:center;gap:5px;color:var(--ink);margin:0}.checklist input{width:auto;min-height:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(min-width:650px){main{padding-top:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media print{header,.tabs,form,.no-print,footer{display:none!important}body{background:white}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none;padding:0}}
+</style></head>
+<body>
+<header><h1>Controle de Viagem</h1><p>Eu · Minha mãe · Rossano</p></header>
+<main>
+<nav class="tabs no-print">
+<button class="active" data-tab="painel">Resumo</button><button data-tab="lancar">＋ Despesa</button><button data-tab="historico">Histórico</button><button data-tab="acerto">Acertos</button><button data-tab="relatorios">Relatórios</button><button data-tab="config">Configurações</button>
+</nav>
+<section id="painel" class="panel active">
+<div class="card"><div class="muted">Custo total registrado em reais</div><div class="metric" id="total">R$ 0,00</div><div class="muted" id="count">0 despesas</div></div>
+<div class="grid three" id="peopleCards"></div>
+<div class="card"><h2>Despesas por categoria</h2><div id="categories" class="muted">Nenhuma despesa registrada.</div></div>
+<div class="card"><h2>Últimas despesas</h2><div id="recent" class="muted">Nenhuma despesa registrada.</div></div>
+</section>
+<section id="lancar" class="panel">
+<div class="card"><h2>Adicionar despesa</h2>
+<form id="expenseForm">
+<div class="field"><label>Descrição</label><input name="description" required placeholder="Ex.: Hotel em Tóquio"></div>
+<div class="grid">
+<div class="field"><label>Valor original</label><input name="amount" type="number" min="0.01" step="any" required placeholder="0,00"></div>
+<div class="field"><label>Moeda</label><select name="currency"><option>BRL</option><option>USD</option><option>JPY</option><option>EUR</option><option>CAD</option><option>Outra</option></select></div>
+</div>
+<div class="grid"><div class="field"><label>Cotação em R$ por 1 unidade</label><input name="rate" type="number" min="0.000001" step="any" value="1" required></div><div class="field"><label>Data</label><input name="date" type="date" required></div></div>
+<div class="field"><label>Categoria</label><select name="category"><option>Transporte</option><option>Hospedagem</option><option>Alimentação</option><option>Compras</option><option>Turismo</option><option>Outros</option></select></div>
+<div class="field"><label>Quem pagou?</label><select name="payer"><option>Eu</option><option>Minha mãe</option><option>Rossano</option></select></div>
+<div class="field"><label>Quem participa do gasto?</label><div class="checklist"><label><input type="checkbox" name="who" value="Eu" checked> Eu</label><label><input type="checkbox" name="who" value="Minha mãe" checked> Minha mãe</label><label><input type="checkbox" name="who" value="Rossano" checked> Rossano</label></div></div>
+<div class="field"><label>Comprovante (opcional)</label><input name="receipt" type="file" accept="image/*"></div>
+<div class="field"><label>Observações (opcional)</label><textarea name="notes" rows="2" placeholder="Detalhes da compra, reserva ou trajeto"></textarea></div>
+<div class="card" style="background:#f4f8f5"><div class="row"><span class="muted">Total convertido</span><strong id="preview">R$ 0,00</strong></div><div class="muted">A divisão é igual entre as pessoas selecionadas. Para uma divisão diferente, registre despesas separadas por participante.</div></div>
+<button class="full" type="submit">Salvar despesa</button>
+</form></div></section>
+<section id="historico" class="panel"><div class="card"><h2>Histórico de despesas</h2><div class="grid"><div class="field"><label>Categoria</label><select id="filterCategory"><option>Todas</option><option>Transporte</option><option>Hospedagem</option><option>Alimentação</option><option>Compras</option><option>Turismo</option><option>Outros</option></select></div><div class="field"><label>Buscar</label><input id="search" placeholder="Descrição ou pagador"></div></div><div id="historyList"></div></div></section>
+<section id="acerto" class="panel"><div class="card"><h2>Acerto entre viajantes</h2><p class="muted">O saldo compara o que cada pessoa pagou com a parte que lhe cabe nas despesas compartilhadas.</p><div id="balances"></div><h2 style="margin-top:18px">Transferências sugeridas</h2><div id="settlements"></div></div></section>
+<section id="relatorios" class="panel"><div class="card"><h2>Relatórios da viagem</h2><p class="muted">O PDF pode ser salvo pela opção Imprimir do navegador. A planilha Excel é exportada em formato CSV compatível com Excel.</p><div class="actions no-print"><button onclick="window.print()">Imprimir / Salvar PDF</button><button class="secondary" id="exportCsv">Exportar Excel (CSV)</button><button class="secondary" id="backup">Backup dos dados</button></div><div id="reportContent"></div><p class="muted">O relatório apresenta custo total, custo atribuído a cada pessoa, despesas por categoria, valores originais e cotações usadas.</p></div></section>
+<section id="config" class="panel"><div class="card"><h2>Configurações e segurança</h2><div class="field"><label>Moeda-base dos relatórios</label><select disabled><option>BRL — Real brasileiro</option></select></div><div class="field"><label>Notas sobre câmbio</label><p class="muted">Informe manualmente a cotação efetivamente utilizada em cada despesa. Isso preserva a taxa histórica daquela compra.</p></div><div class="actions no-print"><button class="secondary" id="restore">Importar backup JSON</button><input id="restoreFile" type="file" accept="application/json" hidden><button class="danger" id="clear">Apagar todos os dados</button></div><p class="muted">Os dados ficam armazenados neste navegador/dispositivo. Exporte backups regularmente. Esta versão não sincroniza automaticamente entre aparelhos.</p></div></section>
+<footer>Controle de Viagem · Dados armazenados localmente neste dispositivo</footer>
+</main>
+<script>
+const people=['Eu','Minha mãe','Rossano'], money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n), fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'';
+let expenses=[];
+const dbReq=indexedDB.open('controle-viagem-db',1);
+dbReq.onupgradeneeded=()=>dbReq.result.createObjectStore('data');
+dbReq.onsuccess=()=>{let tx=dbReq.result.transaction('data','readonly');let r=tx.objectStore('data').get('expenses');r.onsuccess=()=>{expenses=r.result||[];render();};};
+function persist(){let tx=dbReq.result.transaction('data','readwrite');tx.objectStore('data').put(expenses,'expenses');}
+function total(){return expenses.reduce((s,e)=>s+e.brl,0)}
+function share(p){return expenses.reduce((s,e)=>s+(e.people.includes(p)?e.brl/e.people.length:0),0)}
+function paid(p){return expenses.filter(e=>e.payer===p).reduce((s,e)=>s+e.brl,0)}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ document.getElementById('total').textContent=money(total());document.getElementById('count').textContent=expenses.length+' despesas registradas';
+ document.getElementById('peopleCards').innerHTML=people.map(p=>`<div class="card"><div class="muted">${p}</div><strong>${money(share(p))}</strong><div class="muted">Parte atribuída</div><div class="muted">Pagou ${money(paid(p))}</div></div>`).join('');
+ let cats=[...new Set(expenses.map(e=>e.category))];document.getElementById('categories').innerHTML=cats.length?cats.map(c=>{let v=expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.brl,0);return `<p>${c} · <b>${money(v)}</b></p><div class="bar"><span style="width:${total()?v/total()*100:0}%"></span></div>`}).join(''):'Nenhuma despesa registrada.';
+ const item=e=>`<div class="expense"><div class="row"><b>${escapeHtml(e.description)}</b><b>${money(e.brl)}</b></div><div class="muted">${fmtDate(e.date)} · ${e.category} · Pagou: ${e.payer}</div><div class="muted">Participantes: ${e.people.join(', ')} · Original: ${e.amount} ${e.currency} · Cotação: ${e.rate}</div>${e.notes?`<div class="muted">${escapeHtml(e.notes)}</div>`:''}${e.receipt?`<a href="${e.receipt}" target="_blank">Ver comprovante</a>`:''}<div class="no-print"><button class="danger" onclick="removeExpense('${e.id}')">Excluir</button></div></div>`;
+ document.getElementById('recent').innerHTML=expenses.slice(-5).reverse().map(item).join('')||'Nenhuma despesa registrada.';
+ const filtered=expenses.filter(e=>(document.getElementById('filterCategory').value==='Todas'||e.category===document.getElementById('filterCategory').value)&&(`${e.description} ${e.payer}`).toLowerCase().includes(document.getElementById('search').value.toLowerCase()));
+ document.getElementById('historyList').innerHTML=filtered.slice().reverse().map(item).join('')||'<p class="muted">Nenhuma despesa encontrada.</p>';
+ let bal=people.map(p=>({p,v:paid(p)-share(p)}));document.getElementById('balances').innerHTML=bal.map(x=>`<div class="person row"><span>${x.p}</span><b style="color:${x.v>=0?'#28734f':'#a33b36'}">${x.v>=0?'Recebe ':'Deve '}${money(Math.abs(x.v))}</b></div>`).join('');
+ let debt=bal.filter(x=>x.v<-.005).map(x=>({p:x.p,v:-x.v})), cred=bal.filter(x=>x.v>.005).map(x=>({p:x.p,v:x.v})), moves=[];
+ debt.forEach(d=>{cred.forEach(c=>{let v=Math.min(d.v,c.v);if(v>.005){moves.push(`${d.p} paga ${money(v)} para ${c.p}`);d.v-=v;c.v-=v;}})});
+ document.getElementById('settlements').innerHTML=moves.map(x=>`<div class="person">${x}</div>`).join('')||'<p class="muted">Nenhum acerto pendente.</p>';
+ document.getElementById('reportContent').innerHTML=`<h2>Resumo financeiro</h2><p><b>Total:</b> ${money(total())}</p>${people.map(p=>`<p>${p}: parte ${money(share(p))} · pagou ${money(paid(p))}</p>`).join('')}<h2>Despesas detalhadas</h2>${expenses.map(e=>`<p>${fmtDate(e.date)} · ${escapeHtml(e.description)} · ${e.category} · ${money(e.brl)} · ${e.payer} · ${e.people.join(', ')}</p>`).join('')}`;
+}
+function removeExpense(id){if(confirm('Excluir esta despesa?')){expenses=expenses.filter(e=>e.id!==id);persist();render();}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');});
+const form=document.getElementById('expenseForm');form.date.value=new Date().toISOString().slice(0,10);
+function preview(){let a=+form.amount.value||0,r=+form.rate.value||0;document.getElementById('preview').textContent=money(a*r)}
+form.amount.oninput=form.rate.oninput=preview;form.currency.onchange=()=>{if(form.currency.value==='BRL')form.rate.value=1;preview()};
+form.onsubmit=async ev=>{ev.preventDefault();let fd=new FormData(form),who=fd.getAll('who');if(!who.length){alert('Selecione pelo menos um participante.');return}let file=form.receipt.files[0],receipt='';if(file){receipt=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})}
+let amount=+fd.get('amount'),rate=+fd.get('rate');expenses.push({id:crypto.randomUUID(),description:fd.get('description'),amount,currency:fd.get('currency'),rate,brl:amount*rate,date:fd.get('date'),category:fd.get('category'),payer:fd.get('payer'),people:who,notes:fd.get('notes'),receipt});persist();form.reset();form.date.value=new Date().toISOString().slice(0,10);form.rate.value=1;preview();render();document.querySelector('[data-tab="painel"]').click();};
+document.getElementById('filterCategory').onchange=render;document.getElementById('search').oninput=render;
+document.getElementById('exportCsv').onclick=()=>{let rows=[['Descrição','Data','Categoria','Valor original','Moeda','Cotação BRL','Valor BRL','Pagador','Participantes','Observações'],...expenses.map(e=>[e.description,e.date,e.category,e.amount,e.currency,e.rate,e.brl,e.payer,e.people.join(' + '),e.notes])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'controle-viagem.csv')};
+document.getElementById('backup').onclick=()=>download(new Blob([JSON.stringify(expenses,null,2)],{type:'application/json'}),'backup-controle-viagem.json');
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('restore').onclick=()=>document.getElementById('restoreFile').click();
+document.getElementById('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();expenses=data;persist();render();alert('Backup importado.')}catch{alert('Arquivo de backup inválido.')}};
+document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
