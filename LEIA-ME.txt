@@ -1,47 +1,30 @@
-CONTROLE DE VIAGEM — INSTALAÇÃO GRATUITA
-=======================================
+CONTROLE DE VIAGEM — NOVA VERSÃO
+================================
 
-O QUE O APLICATIVO FAZ
-- Registra despesas individuais e compartilhadas entre Eu, Minha mãe e Rossano.
-- Permite selecionar pagador e participantes de cada despesa.
-- Categorias: transporte, hospedagem, alimentação, compras, turismo e outros.
-- Registra moeda original e cotação manual para converter em reais.
-- Mostra totais por pessoa, categorias, histórico e sugestão de acerto.
-- Permite anexar comprovantes de imagem.
-- Exporta CSV compatível com Excel, imprime/gera PDF pelo navegador e faz backup/restauração JSON.
-- Armazena os dados no próprio navegador (IndexedDB) e mantém o app disponível offline após a primeira abertura.
+ARQUIVOS
+- index.html: aplicativo completo
+- manifest.webmanifest: configuração PWA
+- sw.js: cache/offline (versão v3)
+- icon-192.png e icon-512.png: ícones derivados da imagem escolhida
 
-CUSTO
-A estrutura proposta pode ser usada sem mensalidade: GitHub Pages gratuito para hospedar os arquivos e armazenamento local no aparelho. Não exige Floot, Supabase ou servidor pago. O OneDrive será usado como destino de backup manual, não como banco de dados nem sincronização automática.
+ATUALIZAÇÃO NO GITHUB
+1. Abra o repositório Arthurlminer/controle-viagem.
+2. Faça upload dos cinco arquivos na raiz, substituindo os existentes.
+3. Confirme o commit na branch main.
+4. Aguarde o GitHub Pages concluir a publicação.
+5. Feche o app instalado no iPhone e abra novamente. Se aparecer a versão antiga, abra o endereço do site no Safari, atualize a página e abra o app novamente.
 
-PUBLICAR NO GITHUB PAGES (UMA VEZ)
-1. Entre em https://github.com e crie uma conta gratuita, caso ainda não tenha.
-2. Crie um repositório PUBLICO chamado controle-viagem. O repositório contém apenas os arquivos do aplicativo; não coloque nele backups, recibos ou despesas.
-3. Envie para a raiz do repositório todos os arquivos desta pasta: index.html, manifest.webmanifest, sw.js, icon-192.png e icon-512.png.
-4. No GitHub, abra Settings > Pages.
-5. Em Build and deployment, selecione Deploy from a branch; escolha a branch main e a pasta /(root); clique Save.
-6. Aguarde o GitHub publicar. O endereço será semelhante a https://SEU-USUARIO.github.io/controle-viagem/.
-7. Abra esse endereço no Safari do iPhone. Toque em Compartilhar > Adicionar à Tela de Início > Adicionar.
+DADOS E MIGRAÇÃO
+- O banco local continua usando o mesmo nome IndexedDB e a mesma chave de despesas.
+- Na primeira abertura, os nomes antigos "Eu" e "Minha mãe" são migrados para "Arthur" e "Marcia"; "Rossano" é mantido.
+- Os participantes passam a ser editáveis em Configurações.
+- Remover alguém da lista não apaga despesas históricas.
+- Faça um backup JSON antes de atualizar, por segurança.
 
-BACKUP NO ONEDRIVE (PERIODICAMENTE)
-1. No aplicativo, abra Relatórios > Backup dos dados. O navegador baixa um arquivo chamado backup-controle-viagem.json.
-2. No iPhone, abra o app Arquivos, localize o arquivo em Downloads e use Mover para colocá-lo em uma pasta do OneDrive (por exemplo, OneDrive/Controle de Viagem).
-3. Para recuperar os dados em outro aparelho ou após limpar o navegador, abra o aplicativo, vá a Configurações > Importar backup JSON e selecione o arquivo salvo no OneDrive.
-4. Faça backups frequentes, especialmente após vários lançamentos. Guarde mais de uma cópia quando possível.
+RELATÓRIOS
+- Relatório financeiro completo.
+- Orçamento estimado por pessoa, calculado pela soma das parcelas individuais por categoria.
+- Imprimir/Salvar PDF usa a função de impressão do navegador.
 
-INSTALAR NO IPHONE
-1. Abra o endereço HTTPS publicado no Safari (não em navegador embutido de outro aplicativo).
-2. Toque em Compartilhar > Adicionar à Tela de Início.
-3. Confirme o nome e toque em Adicionar.
-
-LIMITAÇÕES IMPORTANTES
-- Os dados e comprovantes ficam no armazenamento local do navegador/dispositivo. O GitHub hospeda apenas o código do app e não recebe suas despesas.
-- Não há sincronização automática entre iPhone, computador ou outros aparelhos.
-- O OneDrive não está conectado automaticamente: o backup é baixado e movido para o OneDrive pelo usuário.
-- Se apagar os dados do Safari, trocar de aparelho ou perder o acesso ao armazenamento local, será necessário restaurar um backup JSON.
-- A cotação é manual para registrar a taxa efetivamente utilizada na compra.
-- O arquivo CSV abre no Excel; para obter .xlsx, abra-o no Excel e use Salvar como. O PDF é gerado por Imprimir/Salvar PDF no navegador.
-- A divisão de uma despesa é igual entre os participantes selecionados. Para valores diferentes, registre despesas separadas.
-
-PRIVACIDADE
-Não publique arquivos de backup nem comprovantes no repositório GitHub. O repositório deve conter somente os arquivos listados na etapa de publicação. O backup JSON pode conter descrições, valores e comprovantes pessoais; mantenha-o na sua conta privada do OneDrive.
+IMPORTANTE
+Os dados ficam no armazenamento local do aparelho. Não há sincronização automática entre dispositivos. Faça backups regulares.
