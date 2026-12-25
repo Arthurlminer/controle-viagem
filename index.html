@@ -93,6 +93,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #35aef577;border-color
 .report{box-shadow:0 8px 22px #0002}
 @media(max-width:480px){.top-metrics{gap:8px}.total-tile,.perperson-tile{padding:13px 11px}.top-metrics .metric{font-size:22px}.people-dashboard{gap:8px}.people-dashboard .personcard{min-height:102px}.trip-banner{padding:10px 12px}#participantList .participant-row{grid-template-columns:minmax(0,1fr) auto auto;gap:5px;padding:7px}#participantList .participant-row button{font-size:12px;padding:9px 8px}.bottom-nav{bottom:calc(7px + env(safe-area-inset-bottom))}}
 
+
+/* Impressão/PDF: manter a área do relatório visível até o fim do diálogo */
+@media print{
+ html,body{background:#fff!important;color:#172b3d!important}
+ body.report-print-mode main{display:block!important;padding:0!important;margin:0!important}
+ body.report-print-mode #relatorios{display:block!important;visibility:visible!important}
+ body.report-print-mode #relatorios .report{display:block!important;visibility:visible!important}
+ body.report-print-mode #relatorios .card.no-print{display:none!important}
+ body.report-print-mode #relatorios .report table{width:100%!important;border-collapse:collapse!important}
+ body.report-print-mode #relatorios .report th,body.report-print-mode #relatorios .report td{color:#172b3d!important}
+}
+
 </style>
 </head>
 <body>
@@ -227,13 +239,35 @@ function renderReports(){
  document.getElementById('reportPerPerson').innerHTML=`<div class="reporthero"><h2>Orçamento estimado</h2><p>Custo médio por pessoa</p><p>Estimativa baseada nas despesas registradas na viagem</p></div><div class="reporttotal">Custo total estimado por pessoa<br>${money(totalPer)}</div><h3>Custos por categoria · por pessoa</h3><table><thead><tr><th>Categoria</th><th class="num">Custo estimado</th></tr></thead><tbody>${ppRows}</tbody><tfoot><tr><td>Total por pessoa</td><td class="num">${money(totalPer)}</td></tr></tfoot></table><p class="reportfoot">O valor por categoria é calculado dividindo cada despesa pelo número de participantes daquela despesa e somando as parcelas. Este relatório não apresenta nomes nem gastos individuais.</p>`;
 }
 document.getElementById('reportType').onchange=e=>{let pp=e.target.value==='perperson';document.getElementById('reportComplete').style.display=pp?'none':'block';document.getElementById('reportPerPerson').style.display=pp?'block':'none';};
-document.getElementById('printReport').onclick=()=>{let pp=document.getElementById('reportType').value==='perperson';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('printing'));document.getElementById('relatorios').classList.add('printing');document.getElementById('reportComplete').style.display=pp?'none':'block';document.getElementById('reportPerPerson').style.display=pp?'block':'none';window.print();document.getElementById('relatorios').classList.remove('printing');};
+let printCleanupTimer=null;
+function finishReportPrint(){
+ document.getElementById('relatorios').classList.remove('printing');
+ document.body.classList.remove('report-print-mode');
+ if(printCleanupTimer){clearTimeout(printCleanupTimer);printCleanupTimer=null;}
+}
+window.addEventListener('afterprint',finishReportPrint);
+document.getElementById('printReport').addEventListener('click',()=>{
+ const pp=document.getElementById('reportType').value==='perperson';
+ const reports=document.getElementById('relatorios');
+ document.querySelectorAll('.panel').forEach(panel=>panel.classList.remove('printing'));
+ document.getElementById('reportComplete').style.display=pp?'none':'block';
+ document.getElementById('reportPerPerson').style.display=pp?'block':'none';
+ reports.classList.add('printing');
+ document.body.classList.add('report-print-mode');
+ // Keep print mode active until the browser fires afterprint. Removing it
+ // immediately after window.print() cancels/empties the print view on iOS.
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+   try{window.focus();window.print();}
+   catch(err){finishReportPrint();alert('Não foi possível abrir a impressão neste navegador. No iPhone, abra o site no Safari e use Compartilhar > Imprimir.');}
+   printCleanupTimer=setTimeout(finishReportPrint,120000);
+ });});
+});
 document.getElementById('exportCsv').onclick=()=>{let rows=[['Descrição','Data','Categoria','Valor original','Moeda','Cotação BRL','Valor BRL','Pagador','Participantes','Observações'],...expenses.map(e=>[e.description,e.date,e.category,e.amount,e.currency,e.rate,e.brl,e.payer,e.people.join(' + '),e.notes])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'controle-viagem.csv')};
 document.getElementById('backup').onclick=()=>download(new Blob([JSON.stringify({expenses,participants:people},null,2)],{type:'application/json'}),'backup-controle-viagem.json');
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 document.getElementById('restore').onclick=()=>document.getElementById('restoreFile').click();
 document.getElementById('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(Array.isArray(data)){expenses=data.map(migrateExpense);}else if(Array.isArray(data.expenses)){expenses=data.expenses.map(migrateExpense);if(Array.isArray(data.participants))people=data.participants;}else throw Error();persist();render();alert('Backup importado.');}catch{alert('Arquivo de backup inválido.')}};
 document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=7'));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=9'));
 </script>
 </body></html>

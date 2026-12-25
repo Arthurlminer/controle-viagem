@@ -1,24 +1,15 @@
-CONTROLE DE VIAGEM — VERSÃO 8
+CONTROLE DE VIAGEM — VERSÃO 9 (CORREÇÃO DE PDF)
 
-Pacote atualizado para publicação manual no GitHub Pages.
+Correção do botão Imprimir / Salvar PDF:
+- O modo de impressão permanece ativo até o evento afterprint.
+- Corrigido o cancelamento prematuro do modo de impressão.
+- Mantém apenas o relatório escolhido visível na impressão.
+- Atualizado o cache/service worker para v9.
 
-Principais mudanças:
-- Carregamento do IndexedDB com estado explícito de inicialização.
-- Cadastro bloqueado até o banco terminar de carregar, evitando falso aviso de duplicidade.
-- Lista de participantes renderizada em elementos DOM individuais, com editar/remover.
-- Tratamento de erros de leitura e gravação sem apagar dados locais.
-- Painel visual refinado e relatórios mantidos.
-- Cache do service worker atualizado para v8.
+Para gerar PDF no iPhone:
+1. Abra Relatórios e escolha o modelo.
+2. Toque em Imprimir / Salvar PDF.
+3. Na tela de impressão do iOS, amplie a prévia com dois dedos.
+4. Toque em Compartilhar e escolha Salvar em Arquivos.
 
-PRESERVAÇÃO DOS DADOS:
-O banco continua com o nome controle-viagem-db, versão 1, store data,
-chaves expenses e participants. Não apague os dados do Safari e não limpe
-o armazenamento do site.
-
-PUBLICAÇÃO:
-1. Exporte um backup JSON pelo aplicativo, se possível.
-2. Substitua os arquivos na raiz do repositório GitHub.
-3. Faça commit das alterações e aguarde o GitHub Pages publicar.
-4. Abra novamente o aplicativo no iPhone.
-
-Este ZIP não publica automaticamente no GitHub.
+Se o app estiver instalado na tela inicial e não abrir a impressão, abra o endereço do site no Safari e repita. Não limpe os dados do Safari.
