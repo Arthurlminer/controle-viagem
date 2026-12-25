@@ -1,15 +1,7 @@
-CONTROLE DE VIAGEM — VERSÃO 9 (CORREÇÃO DE PDF)
+VERSÃO 11 — CORREÇÃO DA IMPORTAÇÃO E PERSISTÊNCIA
 
-Correção do botão Imprimir / Salvar PDF:
-- O modo de impressão permanece ativo até o evento afterprint.
-- Corrigido o cancelamento prematuro do modo de impressão.
-- Mantém apenas o relatório escolhido visível na impressão.
-- Atualizado o cache/service worker para v9.
+Esta versão aguarda a conclusão do carregamento inicial do banco antes de importar o JSON. Em seguida, grava despesas e participantes em uma única transação IndexedDB e só confirma o sucesso após a transação terminar. Se o banco estiver indisponível, informa claramente que os dados não foram salvos permanentemente.
 
-Para gerar PDF no iPhone:
-1. Abra Relatórios e escolha o modelo.
-2. Toque em Imprimir / Salvar PDF.
-3. Na tela de impressão do iOS, amplie a prévia com dois dedos.
-4. Toque em Compartilhar e escolha Salvar em Arquivos.
+Substitua os arquivos do repositório GitHub pelos arquivos deste pacote e publique as alterações. Mantenha o arquivo JSON original como backup. Depois de publicar, abra o aplicativo, importe o JSON e aguarde a confirmação “Backup importado e salvo neste dispositivo” antes de atualizar a página.
 
-Se o app estiver instalado na tela inicial e não abrir a impressão, abra o endereço do site no Safari e repita. Não limpe os dados do Safari.
+Os dados continuam armazenados localmente neste navegador/dispositivo; não há sincronização automática entre aparelhos.
