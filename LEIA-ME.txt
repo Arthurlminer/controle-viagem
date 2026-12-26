@@ -13,3 +13,7 @@ Versão 12: corrigida a exibição das transferências de acerto. A tela Acertos
 VERSÃO 13 — REPARO DA ESTRUTURA DO INDEXEDDB
 
 Esta versão eleva a versão do banco local para 3. Isso força a atualização do esquema e cria a object store 'data' caso esteja ausente, sem apagar a object store existente nem os registros já armazenados. Corrige o erro 'One of the specified object stores was not found' ao importar o backup.
+
+
+VERSÃO 15 — IMPORTAÇÃO COM CÓPIA LOCAL DE SEGURANÇA
+A importação valida o JSON e grava primeiro uma cópia no armazenamento local do navegador. Em seguida, tenta gravar no IndexedDB. Se o IndexedDB continuar com a object store ausente, o aplicativo mantém os dados na cópia local e informa claramente a limitação, em vez de descartar a importação. O IndexedDB é atualizado para a versão 5.

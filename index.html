@@ -161,7 +161,7 @@ function setAppReady(loadedPeople,loadedExpenses){
  const fallback=readLocalBackup();
  const diskExpenses=Array.isArray(loadedExpenses)?loadedExpenses:[];
  const diskPeople=normalizePeople(loadedPeople);
- const useFallback=(!diskExpenses.length&&!diskPeople.length&&fallback);
+ const useFallback=!!fallback;
  people=normalizePeople(useFallback?fallback.participants:diskPeople);
  if(!people.length) people=DEFAULT_PEOPLE.slice();
  expenses=(useFallback?fallback.expenses:diskExpenses).map(migrateExpense);
@@ -178,7 +178,7 @@ function showStorageWarning(message){
  if(!box){box=document.createElement('div');box.id='storageWarning';box.className='notice';const main=document.querySelector('main');main.prepend(box);}
  box.textContent=message;box.style.display='block';
 }
-const dbReq=indexedDB.open('controle-viagem-db',4);
+const dbReq=indexedDB.open('controle-viagem-db',5);
 dbReq.onupgradeneeded=(event)=>{
  const d=dbReq.result;
  // A versão anterior podia já estar marcada como 3 sem possuir a store 'data'.
@@ -192,13 +192,25 @@ document.querySelectorAll('#addPerson,#addExpense,#saveTrip').forEach(el=>el.dis
 function migrateName(n){return ({'Eu':'Arthur','Minha mãe':'Marcia','Minha mae':'Marcia'}[n]||n||'');}
 function migrateExpense(e){return {...e,payer:migrateName(e.payer),people:(Array.isArray(e.people)?e.people:[]).map(migrateName)};}
 function persist(){
- if(!db||!dbReady){showStorageWarning('Não foi possível confirmar a gravação. O banco local está indisponível; não continue cadastrando dados.');return false;}
+ // O snapshot local é atualizado primeiro; assim, uma falha do IndexedDB
+ // não faz os dados desaparecerem ao recarregar a página.
  const backupOk=writeLocalBackup();
- try{
-  const tx=db.transaction('data','readwrite');tx.objectStore('data').put(expenses,'expenses');tx.objectStore('data').put(people,'participants');
-  tx.oncomplete=()=>{writeLocalBackup();};tx.onerror=()=>{console.error('Falha ao salvar dados:',tx.error);showStorageWarning('Falha ao gravar no banco local. Exporte o backup se possível e não feche esta página.');};
+ if(!db||!dbReady||!db.objectStoreNames.contains('data')){
+  showStorageWarning('Os dados estão sendo mantidos no backup local deste navegador. O banco principal ainda precisa de reparo. Exporte um JSON regularmente.');
   return backupOk;
- }catch(e){console.error('Falha ao salvar dados:',e);showStorageWarning('Falha ao salvar. Não feche esta página.');return false;}
+ }
+ try{
+  const tx=db.transaction('data','readwrite');
+  tx.objectStore('data').put(expenses,'expenses');
+  tx.objectStore('data').put(people,'participants');
+  tx.oncomplete=()=>writeLocalBackup();
+  tx.onerror=()=>{console.error('Falha ao salvar dados:',tx.error);showStorageWarning('O banco principal falhou. A cópia local foi preservada; exporte um backup JSON.');};
+  return backupOk;
+ }catch(e){
+  console.error('Falha ao salvar no IndexedDB:',e);
+  showStorageWarning('O banco principal está indisponível. A cópia local foi preservada neste navegador; exporte um backup JSON.');
+  return backupOk;
+ }
 }
 function persistPeople(){return persist();}
 function total(){return expenses.reduce((s,e)=>s+(Number(e.brl)||0),0)}
@@ -313,40 +325,42 @@ document.getElementById('restoreFile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
   const data=JSON.parse(await file.text());
+  let importedExpenses, importedPeople;
   if(Array.isArray(data)){
-   expenses=data.map(migrateExpense);
+   importedExpenses=data.map(migrateExpense);
+   importedPeople=people;
   }else if(data&&Array.isArray(data.expenses)){
-   expenses=data.expenses.map(migrateExpense);
-   if(Array.isArray(data.participants))people=normalizePeople(data.participants);
+   importedExpenses=data.expenses.map(migrateExpense);
+   importedPeople=Array.isArray(data.participants)?normalizePeople(data.participants):people;
   }else throw new Error('Formato de backup inválido');
-  // Aguarda a leitura inicial do banco para impedir que setAppReady sobrescreva
-  // os dados recém-importados com uma lista vazia.
-  const ready=storageReady?dbReady:await storageReadyPromise;
-  if(!ready||!db){
-   writeLocalBackup();
-   render();
-   showStorageWarning('O backup foi carregado nesta tela, mas o banco local não está disponível. Não atualize nem feche o aplicativo. Exporte o JSON e tente novamente quando o armazenamento estiver disponível.');
-   alert('Os dados foram carregados, mas não foi possível confirmar a gravação permanente.');
-   return;
-  }
-  const tx=db.transaction('data','readwrite');
-  const store=tx.objectStore('data');
-  store.put(expenses,'expenses');
-  store.put(people,'participants');
-  await new Promise((resolve,reject)=>{
-   tx.oncomplete=resolve;
-   tx.onerror=()=>reject(tx.error||new Error('Falha ao gravar no banco local'));
-   tx.onabort=()=>reject(tx.error||new Error('Gravação cancelada'));
-  });
-  writeLocalBackup();
+  // Valida e grava a cópia local antes de tentar o IndexedDB.
+  if(!importedPeople.length) importedPeople=DEFAULT_PEOPLE.slice();
+  expenses=importedExpenses;
+  people=importedPeople;
+  const localSaved=writeLocalBackup();
+  if(!localSaved) throw new Error('Não foi possível criar a cópia local. Verifique o espaço disponível no iPhone.');
   render();
-  alert('Backup importado e salvo neste dispositivo.');
+  try{
+   const ready=storageReady?dbReady:await storageReadyPromise;
+   if(!ready||!db||!db.objectStoreNames.contains('data')) throw new Error('Banco principal indisponível ou sem armazenamento data');
+   const tx=db.transaction('data','readwrite');
+   const store=tx.objectStore('data');
+   store.put(expenses,'expenses');
+   store.put(people,'participants');
+   await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Falha ao gravar no banco local'));tx.onabort=()=>reject(tx.error||new Error('Gravação cancelada'));});
+   writeLocalBackup();
+   alert('Backup importado. Uma cópia foi salva neste navegador e os dados também foram gravados no banco principal.');
+  }catch(dbErr){
+   console.error('IndexedDB indisponível; backup local preservado:',dbErr);
+   showStorageWarning('O banco principal ainda apresenta erro. Seus dados foram importados e salvos em uma cópia local deste navegador. Exporte um JSON para manter uma cópia externa.');
+   alert('Backup importado para a cópia local deste navegador. O banco principal continua com erro; mantenha também o arquivo JSON original.');
+  }
  }catch(err){
   console.error('Erro ao importar backup:',err);
-  alert('Não foi possível importar e salvar o backup. O arquivo original não foi alterado. '+(err?.message||''));
+  alert('Não foi possível importar o arquivo: '+(err?.message||'erro desconhecido'));
  }finally{e.target.value='';}
 };
 document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=14'));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=15'));
 </script>
 </body></html>
