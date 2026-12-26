@@ -17,3 +17,9 @@ Esta versão eleva a versão do banco local para 3. Isso força a atualização 
 
 VERSÃO 15 — IMPORTAÇÃO COM CÓPIA LOCAL DE SEGURANÇA
 A importação valida o JSON e grava primeiro uma cópia no armazenamento local do navegador. Em seguida, tenta gravar no IndexedDB. Se o IndexedDB continuar com a object store ausente, o aplicativo mantém os dados na cópia local e informa claramente a limitação, em vez de descartar a importação. O IndexedDB é atualizado para a versão 5.
+
+
+VERSÃO 16
+- Orçamento estimado usa exatamente a parcela individual de Arthur nas despesas em que ele participa.
+- Comprovantes de imagem abrem dentro do aplicativo, sem nova aba do Safari.
+- A tela de impressão não fecha automaticamente; no iPhone, use Compartilhar > Salvar em Arquivos na visualização de impressão.
