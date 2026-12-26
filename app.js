@@ -102,9 +102,23 @@ function render(){
  const filtered=expenses.filter(e=>(document.getElementById('filterCategory').value==='Todas'||e.category===document.getElementById('filterCategory').value)&&(`${e.description} ${e.payer}`).toLowerCase().includes(document.getElementById('search').value.toLowerCase()));
  document.getElementById('historyList').innerHTML=filtered.slice().reverse().map(item).join('')||'<p class="muted">Nenhuma despesa encontrada.</p>';
  let bal=people.map(p=>({p,v:paid(p)-share(p)}));document.getElementById('balances').innerHTML=bal.map(x=>`<div class="person row"><span>${esc(x.p)}</span><b style="color:${x.v>=0?'#4de0a9':'#ff9999'}">${x.v>=0?'Recebe ':'Deve '}${money(Math.abs(x.v))}</b></div>`).join('')||'<p class="muted">Cadastre participantes para visualizar os acertos.</p>';
- let debt=bal.filter(x=>x.v<-.005).map(x=>({p:x.p,v:-x.v})),cred=bal.filter(x=>x.v>.005).map(x=>({p:x.p,v:x.v})),moves=[];
- debt.forEach(d=>{cred.forEach(c=>{let v=Math.min(d.v,c.v);if(v>.005){moves.push(`${esc(d.p)} paga ${money(v)} para ${esc(c.p)}`);d.v-=v;c.v-=v;}})});
- document.getElementById('settlements').innerHTML=moves.map(x=>`<div class="personrow">${x}</div>`).join('')||'<p class="muted">Nenhum acerto pendente.</p>';
+ // Calcula transferências a partir do saldo líquido de cada viajante.
+ // Saldo negativo = deve; saldo positivo = tem a receber.
+ let debt=bal.filter(x=>x.v<-.005).map(x=>({p:x.p,v:-x.v}));
+ let cred=bal.filter(x=>x.v>.005).map(x=>({p:x.p,v:x.v}));
+ const moves=[];let di=0,ci=0;
+ while(di<debt.length&&ci<cred.length){
+   const value=Math.min(debt[di].v,cred[ci].v);
+   if(value>.005)moves.push({from:debt[di].p,to:cred[ci].p,value});
+   debt[di].v-=value;cred[ci].v-=value;
+   if(debt[di].v<.005)di++;
+   if(cred[ci].v<.005)ci++;
+ }
+ const transferHtml=moves.map(m=>`<div class="personrow settlement-transfer"><span><b>${esc(m.from)}</b><span class="muted"> deve pagar </span><b>${esc(m.to)}</b></span><strong>${money(m.value)}</strong></div>`).join('')||'<p class="muted">Nenhum acerto pendente. Todos estão equilibrados.</p>';
+ const dashboard=document.getElementById('dashboardSettlements');
+ const detail=document.getElementById('settlements');
+ if(dashboard)dashboard.innerHTML=transferHtml;
+ if(detail)detail.innerHTML=transferHtml;
  renderReports();
 }
 function renamePerson(i){let input=document.querySelector(`[data-person-index="${i}"]`),old=people[i],name=input?.value.trim();if(!name){alert('Informe um nome.');return}if(people.some((p,j)=>j!==i&&p.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR')===name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR'))){alert('Já existe um participante com esse nome.');return}people[i]=name;expenses=expenses.map(e=>({...e,payer:e.payer===old?name:e.payer,people:(e.people||[]).map(p=>p===old?name:p)}));persist();render();}
@@ -199,4 +213,4 @@ document.getElementById('restoreFile').onchange=async e=>{
  }finally{e.target.value='';}
 };
 document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=10'));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=12'));

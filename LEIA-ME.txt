@@ -5,3 +5,6 @@ Esta versão aguarda a conclusão do carregamento inicial do banco antes de impo
 Substitua os arquivos do repositório GitHub pelos arquivos deste pacote e publique as alterações. Mantenha o arquivo JSON original como backup. Depois de publicar, abra o aplicativo, importe o JSON e aguarde a confirmação “Backup importado e salvo neste dispositivo” antes de atualizar a página.
 
 Os dados continuam armazenados localmente neste navegador/dispositivo; não há sincronização automática entre aparelhos.
+
+
+Versão 12: corrigida a exibição das transferências de acerto. A tela Acertos agora mostra explicitamente quem deve pagar, para quem e quanto.
