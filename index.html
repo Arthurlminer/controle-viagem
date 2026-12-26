@@ -178,7 +178,7 @@ function showStorageWarning(message){
  if(!box){box=document.createElement('div');box.id='storageWarning';box.className='notice';const main=document.querySelector('main');main.prepend(box);}
  box.textContent=message;box.style.display='block';
 }
-const dbReq=indexedDB.open('controle-viagem-db',1);
+const dbReq=indexedDB.open('controle-viagem-db',3);
 dbReq.onupgradeneeded=()=>{const d=dbReq.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data');};
 dbReq.onsuccess=()=>{db=dbReq.result;db.onversionchange=()=>db.close();try{const tx=db.transaction('data','readonly'),store=tx.objectStore('data'),er=store.get('expenses'),pr=store.get('participants');let loaded=0;const ready=()=>{if(++loaded===2)setAppReady(pr.result,er.result);};er.onsuccess=ready;pr.onsuccess=ready;tx.onerror=()=>{if(!storageReady)setAppReady(null,null);};}catch(err){console.error(err);setAppReady(null,null);}};
 dbReq.onerror=()=>{console.error(dbReq.error);setAppReady(null,null);alert('Não foi possível abrir o armazenamento local. Os dados não foram apagados. Não faça novos lançamentos até recuperar o acesso ao armazenamento.');};
@@ -342,6 +342,6 @@ document.getElementById('restoreFile').onchange=async e=>{
  }finally{e.target.value='';}
 };
 document.getElementById('clear').onclick=()=>{if(confirm('Apagar permanentemente todas as despesas deste dispositivo?')){expenses=[];persist();render()}};
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=10'));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=13'));
 </script>
 </body></html>

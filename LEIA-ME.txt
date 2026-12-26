@@ -8,3 +8,8 @@ Os dados continuam armazenados localmente neste navegador/dispositivo; não há 
 
 
 Versão 12: corrigida a exibição das transferências de acerto. A tela Acertos agora mostra explicitamente quem deve pagar, para quem e quanto.
+
+
+VERSÃO 13 — REPARO DA ESTRUTURA DO INDEXEDDB
+
+Esta versão eleva a versão do banco local para 3. Isso força a atualização do esquema e cria a object store 'data' caso esteja ausente, sem apagar a object store existente nem os registros já armazenados. Corrige o erro 'One of the specified object stores was not found' ao importar o backup.
